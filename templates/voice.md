@@ -1,3 +1,6 @@
+> In this fork, voice profiles live per channel in `skills/yt-channels/channels/`.
+> This file is the original single-channel template, kept for reference.
+
 # voice.md
 
 Copy this to `~/.claude/youtube/voice.md` and fill it in. Every skill in this pack reads it. Ten

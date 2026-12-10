@@ -19,7 +19,9 @@ about the words on screen, not a claim about why the video worked.
 import json, os, re, statistics, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FORMULAS = json.load(open(os.path.join(HERE, "..", "yt-script", "hooks.json")))["hooks"]
+_local = os.path.join(HERE, "hooks.json")  # present when installed standalone
+FORMULAS = json.load(open(_local if os.path.exists(_local) else
+                          os.path.join(HERE, "..", "yt-script", "hooks.json")))["hooks"]
 
 def classify(title):
     scored = []

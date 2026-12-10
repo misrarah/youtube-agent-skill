@@ -15,7 +15,11 @@ runtime you would land on, and you apply it in whatever editor you use. Nothing 
 import json, os, re, sys
 
 FILLER_ONLY = re.compile(r"^[\s,.-]*((um+|uh+|er+|ah+|so|okay|ok|right|yeah|like|anyway|basically|"
-                         r"actually|you know|i mean|let me see|hold on)[\s,.-]*)+$", re.I)
+                         r"actually|you know|i mean|let me see|hold on|"
+                         # Hindi / Hinglish filler (misra-channels fork)
+                         r"मतलब|तो|बस|यानी|अच्छा|हाँ|हां|हम्म|अं|आं|देखिए|चलिए|ठीक है|एक्चुअली|"
+                         r"बेसिकली|matlab|toh|bas|yaani|accha|haan|hmm|dekhiye|chaliye|theek hai)"
+                         r"[\s,.।-]*)+$", re.I)
 
 def parse_ts(s):
     s = s.strip().replace(",", ".")
@@ -38,7 +42,10 @@ def load(path):
             cur[2].append(line.strip())
     return [(a, b, " ".join(t)) for a, b, t in cues if t]
 
-def norm(t): return re.sub(r"[^a-z ]", "", t.lower()).split()
+# Devanagari-aware tokens (misra-channels fork). Python's \w splits Devanagari words at every
+# vowel sign, so the Devanagari block (minus the danda punctuation) is listed explicitly.
+TOKEN = re.compile(r"[0-9a-z'ऀ-ॣ०-ॿ]+")
+def norm(t): return TOKEN.findall(t.lower())
 
 def main():
     a = sys.argv[1:]

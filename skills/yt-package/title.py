@@ -12,7 +12,7 @@ Length: YouTube truncates around 60 characters on desktop search and around 40 o
 feed. Both limits are reported because they are different failures - a desktop truncation loses the
 tail, a mobile one can lose the subject.
 """
-import json, re, sys, os
+import json, re, sys, os, unicodedata
 
 DESKTOP, MOBILE, HARD = 60, 40, 100
 VAGUE = {"amazing","incredible","insane","crazy","huge","massive","ultimate","best","powerful",
@@ -20,17 +20,36 @@ VAGUE = {"amazing","incredible","insane","crazy","huge","massive","ultimate","be
 STOP = {"the","a","an","of","for","to","in","on","and","or","is","are","with","your","you","my","i",
         "this","that","it","how","what","why"}
 
-def words(t): return re.findall(r"[a-z0-9']+", t.lower())
+# Devanagari-aware tokens (misra-channels fork). Python's \w splits Devanagari words at every
+# vowel sign, so the Devanagari block (minus the danda punctuation) is listed explicitly.
+TOKEN = re.compile(r"[0-9a-z'ऀ-ॣ०-ॿ]+")
+VAGUE |= {"जबरदस्त","ज़बरदस्त","धमाकेदार","गजब","ग़ज़ब","कमाल","खतरनाक","ख़तरनाक","शानदार",
+          "अद्भुत","चौंकाने","हैरान","सबसे","बड़ा","बड़ी","खुलासा","होश"}
+STOP |= {"का","की","के","को","में","से","है","हैं","और","या","पर","ने","भी","तो","यह","ये","वह",
+         "वो","एक","इस","उस","कि","जो","कैसे","क्या","क्यों","आप","आपका","आपकी","आपके","हम","मैं"}
+
+def words(t): return TOKEN.findall(t.lower())
+
+def vlen(t):
+    """Visible length: combining marks and the virama do not take a character slot of their own,
+    so a Devanagari title is not over-counted. Approximate - YouTube truncates by pixel width."""
+    return sum(1 for ch in t if unicodedata.category(ch) != "Mn" and ch != "\u094d")
+
+def is_deva(t): return bool(re.search(r"[\u0900-\u097f]", t))
 
 def check(title, thumb=None):
     t = title.strip()
-    n = len(t)
+    n = vlen(t)
     issues, good = [], []
     if n > HARD: issues.append(("length", f"{n} characters - YouTube's hard limit is {HARD}"))
     elif n > DESKTOP: issues.append(("length", f"{n} characters - desktop search cuts near {DESKTOP}"))
     else: good.append(f"{n} characters, inside the {DESKTOP}-character desktop cut")
     if n > MOBILE:
-        head = t[:MOBILE].rsplit(" ", 1)[0]
+        cut, seen = len(t), 0
+        for i, ch in enumerate(t):
+            if vlen(ch): seen += 1
+            if seen > MOBILE: cut = i; break
+        head = t[:cut].rsplit(" ", 1)[0]
         issues.append(("mobile", f'a mobile feed shows about "{head}..." - check the subject survives'))
     caps = [w for w in t.split() if len(w) > 2 and w.isupper()]
     if len(caps) > 2: issues.append(("shouting", f"{len(caps)} all-caps words - two is the ceiling before it reads as spam"))
@@ -38,6 +57,7 @@ def check(title, thumb=None):
     v = [w for w in words(t) if w in VAGUE]
     if v: issues.append(("vague", f"{', '.join(sorted(set(v)))} - swap for a number, a name or a date"))
     nums = re.findall(r"\d[\d,.]*%?", t)
+    if is_deva(t) and n <= DESKTOP: good.append("Devanagari: lengths are approximate - check a mobile preview")
     if nums: good.append(f"carries a concrete figure ({', '.join(nums[:3])})")
     else: issues.append(("no-number", "no number, date or name - the most reliable single fix"))
     if t.endswith("?"): good.append("open question in the title")

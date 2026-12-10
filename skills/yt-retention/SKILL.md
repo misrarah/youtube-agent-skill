@@ -19,6 +19,13 @@ python3 retention.py retention.csv --transcript transcript.srt
 Getting the file: Studio -> a video -> Analytics -> Engagement -> the audience-retention chart ->
 the download icon -> "Audience retention".
 
+
+## Before you start
+
+Load the `yt-channels` skill (in a repo checkout: `../yt-channels/SKILL.md`) and settle which channel
+this is for. For Hindi material, read its `channels/hindi.md`: the tools here read Devanagari, but
+their English-only parts are listed there.
+
 ## Three different problems
 
 - **HOOK LEAK** - what is lost in the first 30 seconds. Under 25% is healthy. This is always the

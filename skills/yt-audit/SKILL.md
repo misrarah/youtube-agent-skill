@@ -12,13 +12,19 @@ An audit that lists twenty problems is a way of avoiding the one that matters. T
 
 ## Before you write
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
+1. **Load the channel profile.** Use the `yt-channels` skill (in a repo checkout:
+   `../yt-channels/SKILL.md`). Settle which channel this is for - Misra Ji Decodes (Hindi),
+   MisraGDecodes (English) or a DoubleCheck guest spot - and read that channel's file, plus
+   `channels/hindi.md` for anything in Hindi. A script in the wrong voice or the wrong language is
+   worse than no script, because Rahul has to read it out loud. If a section the task needs is
+   marked TO FILL, ask for three of his own videos and infer it; do not invent a voice.
 2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
    one, ask for it or write the line without it.
+
+Audit one channel at a time - Misra Ji Decodes or MisraGDecodes. DoubleCheck is his cousin's
+channel; do not audit it unless Rahul says his cousin asked. Prefer free inputs: the public channel
+page, YouTube Studio exports Rahul downloads, and transcripts. Only use vidIQ tools that cost credits
+when he asks.
 
 ## What to look at, in this order
 
@@ -28,7 +34,8 @@ An audit that lists twenty problems is a way of avoiding the one that matters. T
 2. **The thumbnails, at feed size.** Shrink them. What survives? If three of them are unreadable at
    that size, that is the fix and nothing else matters yet.
 3. **The first fifteen seconds of the three most recent.** Transcribe them and score with
-   `../yt-script/hookscore.py`. This is where most channels lose.
+   `../yt-script/hookscore.py` (for Hindi, read the panel as a checklist - see
+   `channels/hindi.md`). This is where most channels lose.
 4. **Upload rhythm.** Not frequency - CONSISTENCY. Six videos in one week and then nothing for a
    month is worse than one a fortnight forever.
 5. **The retention shape**, if they can export it. `/yt-retention`.
