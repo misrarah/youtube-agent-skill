@@ -28,7 +28,26 @@ YOU = re.compile(r"\b(you|your|you're|youre|yourself)\b", re.I)
 STAKE = re.compile(r"\b(lose|lost|wasting|waste|quit|fail|broke|cost|risk|before|stop|never|die|dying|dead)\b", re.I)
 CURIOSITY = re.compile(r"\b(why|how|what|which|until|before|but|nobody|almost|except|reason|actually)\b", re.I)
 
-def words(t): return re.findall(r"[a-z0-9'%$.]+", t.lower())
+# --- Hindi / Devanagari (misra-channels fork). Word lists were chosen by hand and NOT calibrated
+# against real Hindi hooks: in Hindi, read the panel as a checklist of the five properties.
+FILLER |= {"मतलब","तो","बस","यानी","अच्छा","हाँ","हां","देखिए","चलिए","दोस्तों","नमस्कार",
+           "स्वागत","वीडियो","चैनल","सब्सक्राइब","एक्चुअली","बेसिकली","matlab","toh","bas","yaani",
+           "accha","dekhiye","chaliye","doston"}
+VAGUE |= {"जबरदस्त","ज़बरदस्त","धमाकेदार","गजब","ग़ज़ब","कमाल","खतरनाक","ख़तरनाक","शानदार",
+          "अद्भुत","चौंकाने","हैरान","खुलासा","होश"}
+D = r"(?<![\u0900-\u097f])(?:{})(?![\u0900-\u097f])"
+YOU_HI = re.compile(D.format("आप|आपका|आपकी|आपके|आपको|आपने|तुम|तुम्हारा|तुम्हारी|तुम्हें"))
+STAKE_HI = re.compile(D.format("नुकसान|धोखा|धोखे|धोखाधड़ी|ठगी|ठग|ठगे|फ्रॉड|खो|लुट|लूट|बचें|बचना|बचिए|"
+                               "सावधान|खतरा|ख़तरा|गिरफ्तार|खाली|पहले|कभी|मत|बर्बाद|गंवा|गँवा"))
+CURIOSITY_HI = re.compile(D.format("क्यों|कैसे|क्या|कौन|कौनसा|कौन सा|लेकिन|मगर|जब तक|असली|सच|राज़|राज|"
+                                   "कोई नहीं|सिर्फ|बस एक|आखिर"))
+CLOSED_HI = re.compile(D.format("क्योंकि|इसलिए|जिसका मतलब"))
+def is_hindi(t):
+    w = TOKEN.findall(t.lower())
+    return bool(w) and sum(1 for x in w if re.search(r"[\u0900-\u097f]", x)) * 2 >= len(w)
+
+TOKEN = re.compile(r"[0-9a-z'%$.\u0900-\u0963\u0966-\u097f]+")
+def words(t): return TOKEN.findall(t.lower())
 
 def specificity(t):
     w = words(t)
@@ -42,28 +61,32 @@ def specificity(t):
     return max(0, min(100, s))
 
 def address(t):
-    n = len(YOU.findall(t))
-    first = 30 if YOU.search(" ".join(t.split()[:6])) else 0
+    n = len(YOU.findall(t)) + len(YOU_HI.findall(t))
+    head = " ".join(t.split()[:6])
+    first = 30 if (YOU.search(head) or YOU_HI.search(head)) else 0
     return max(0, min(100, 26 + n * 20 + first))
 
 def stakes(t):
-    n = len(STAKE.findall(t))
+    n = len(STAKE.findall(t)) + len(STAKE_HI.findall(t))
     return max(0, min(100, 22 + n * 26 + (14 if CONCRETE.search(t) else 0)))
 
 def curiosity(t):
-    n = len(CURIOSITY.findall(t))
+    n = len(CURIOSITY.findall(t)) + len(CURIOSITY_HI.findall(t))
     q = 18 if t.strip().endswith("?") else 0
     # a hook that resolves itself has no gap left
-    closed = -18 if re.search(r"\b(because|so that|which means)\b", t, re.I) else 0
+    closed = -18 if (re.search(r"\b(because|so that|which means)\b", t, re.I) or CLOSED_HI.search(t)) else 0
     return max(0, min(100, 24 + n * 17 + q + closed))
 
 def brevity(t):
     n = len(words(t))
     if n == 0: return 0
-    # 9-24 words is the band a spoken hook lands in at ~150wpm inside 10 seconds
-    if 9 <= n <= 24: return 100
-    if n < 9:  return max(30, 100 - (9 - n) * 11)
-    return max(10, 100 - (n - 24) * 7)
+    # 9-24 words is the band a spoken hook lands in at ~150wpm inside 10 seconds. Hindi splits
+    # postpositions into separate words, so the same breath holds more of them; the wider Hindi
+    # band below is an UNCALIBRATED guess - replace it once a real speaking rate is measured.
+    lo, hi = (11, 30) if is_hindi(t) else (9, 24)
+    if lo <= n <= hi: return 100
+    if n < lo: return max(30, 100 - (lo - n) * 11)
+    return max(10, 100 - (n - hi) * 7)
 
 PROPS = [("SPECIFICITY", specificity), ("ADDRESS", address), ("STAKES", stakes),
          ("CURIOSITY", curiosity), ("BREVITY", brevity)]
@@ -90,6 +113,8 @@ def report(t, parts, verdict, name, hits):
     for k, v in parts.items():
         print(f"    {k:<12} {v:3d}  {'#' * (v // 5)}")
     print(f"    {'VERDICT':<12} {verdict:3d}  {band(verdict)}")
+    if is_hindi(t):
+        print("    note         Hindi: uncalibrated word lists - read this as a checklist, not a score")
     print(f"    formula      {name}" + (f"  ({hits} pattern{'s' if hits != 1 else ''} matched)" if hits else "  (no formula matched - that is usually a summary, not a hook)"))
     low = min(parts, key=parts.get)
     print(f"    weakest      {low} - {FIX[low]}")

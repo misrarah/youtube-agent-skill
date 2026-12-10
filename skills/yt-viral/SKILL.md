@@ -16,11 +16,23 @@ median**, which is the only version of the question that is about the video.
 python3 swipe.py collected.json --min 2.0
 ```
 
+
+## Before you start
+
+Load the `yt-channels` skill (in a repo checkout: `../yt-channels/SKILL.md`) and settle which channel
+this is for. For Hindi material, read its `channels/hindi.md`: the tools here read Devanagari, but
+their English-only parts are listed there.
+
 ## Collecting the input
 
 You need at least **four videos per channel** or a median means nothing, and the tool will skip the
-channel and tell you it did. Collect them however the user prefers - `yt-dlp --flat-playlist -J`
-against a channel URL is the fastest, the public page works, a manual list works.
+channel and tell you it did. Collect them however the session allows - `yt-dlp --flat-playlist -J`
+against a channel URL is the fastest where it is installed and the network allows it; otherwise use
+the public channel pages, web search, or a list Rahul pastes. vidIQ's outlier search does the same
+job but costs credits on his free plan: only use it when he asks, and say the cost first.
+
+For Rahul's niche, start from Hindi and Hinglish tech-explainer and cyber-safety channels for Misra
+Ji Decodes, and English ones for MisraGDecodes. Ask him which channels he watches before guessing.
 
 ```json
 [{"channel":"...","title":"...","views":412000,"url":"...","duration":613}]
@@ -33,7 +45,8 @@ account credentials.
 
 The multiple is the signal. The formula line is a judgement about the TITLE, matched against
 [the 21 formulas](../yt-script/hooks.json) - it is not a claim about why the video worked, and you
-should say so when you present it.
+should say so when you present it. The patterns only match English wording, so Hindi titles will
+mostly come back "Unclassified" - name the formula by judgement and say that is what you did.
 
 What to hand back: the top five with their multiples, the formula each used, and the ONE structural
 thing they share. Then the harder line - which of those the user could actually make this week, in

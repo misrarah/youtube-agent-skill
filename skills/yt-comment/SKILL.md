@@ -13,19 +13,25 @@ decide whether a thread becomes a conversation other people read.
 
 ## Before you write
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
+1. **Load the channel profile.** Use the `yt-channels` skill (in a repo checkout:
+   `../yt-channels/SKILL.md`). Settle which channel this is for - Misra Ji Decodes (Hindi),
+   MisraGDecodes (English) or a DoubleCheck guest spot - and read that channel's file, plus
+   `channels/hindi.md` for anything in Hindi. A script in the wrong voice or the wrong language is
+   worse than no script, because Rahul has to read it out loud. If a section the task needs is
+   marked TO FILL, ask for three of his own videos and infer it; do not invent a voice.
 2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
    one, ask for it or write the line without it.
+
+Fraud and scam comments need care: never ask a commenter to share account details, OTPs or
+screenshots with personal data in public. Point a victim to the official cybercrime helpline or
+portal and their bank, and say to check the current number on the official site.
 
 ## Triage first, always
 
 Sort what the user pastes into four piles and say how many are in each before writing anything:
 
-1. **Questions** - answer them. These are your next video's topics, so note the repeats.
+1. **Questions** - answer them. These are your next video's topics, so note the repeats and offer to
+   add them to the YouTube Idea Journal sheet.
 2. **Corrections** - if they are right, say so plainly and thank them. Never argue a fact you
    cannot check.
 3. **Praise** - reply to a few, briefly, with something specific from their comment. A wall of
@@ -34,6 +40,8 @@ Sort what the user pastes into four piles and say how many are in each before wr
 
 ## Writing the reply
 
+- Reply in the language and script the commenter used: Devanagari to Devanagari, romanised
+  Hinglish to romanised Hinglish, English to English.
 - Under 30 words. A long reply in a comment thread is a blog post nobody asked for.
 - Answer the actual question in the first sentence.
 - One question back, only when it is real.

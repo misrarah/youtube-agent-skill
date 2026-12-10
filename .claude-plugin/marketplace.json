@@ -1,15 +1,18 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "youtube-agent-skill",
-  "description": "The YouTube agent skill pack for Claude",
-  "owner": { "name": "Jake Schincariol", "url": "https://opusjake.ai" },
+  "name": "youtube-agent-skill-misra",
+  "description": "YouTube agent skills customised for Misra Ji Decodes",
+  "owner": {
+    "name": "Jake Schincariol",
+    "url": "https://opusjake.ai"
+  },
   "plugins": [
     {
-      "name": "youtube-agent",
-      "description": "Eleven Claude skills that run a YouTube channel, including a scored hook panel, a title and thumbnail linter, an edit decision list, a retention reader and a virality engine.",
+      "name": "youtube-agent-misra",
+      "description": "Jake Schincariol's YouTube agent skills, customised for Misra Ji Decodes (Hindi), MisraGDecodes (English) and DoubleCheck guest spots: per-channel voice profiles, Devanagari-aware tools, and channel-aware planning, scripts, packaging and SEO.",
       "source": "./",
       "category": "productivity",
-      "homepage": "https://github.com/Jakeschincariol/youtube-agent-skill"
+      "homepage": "https://github.com/misrarah/youtube-agent-skill"
     }
   ]
 }

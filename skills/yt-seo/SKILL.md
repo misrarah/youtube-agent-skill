@@ -13,11 +13,12 @@ For a video aimed at the subscriber feed, say so and spend the effort on `/yt-pa
 
 ## Before you write
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
+1. **Load the channel profile.** Use the `yt-channels` skill (in a repo checkout:
+   `../yt-channels/SKILL.md`). Settle which channel this is for - Misra Ji Decodes (Hindi),
+   MisraGDecodes (English) or a DoubleCheck guest spot - and read that channel's file, plus
+   `channels/hindi.md` for anything in Hindi. A script in the wrong voice or the wrong language is
+   worse than no script, because Rahul has to read it out loud. If a section the task needs is
+   marked TO FILL, ask for three of his own videos and infer it; do not invent a voice.
 2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
    one, ask for it or write the line without it.
 
@@ -36,6 +37,11 @@ names, the abbreviations people actually type - and stop. Fifteen is plenty. A w
 a strategy and stuffing unrelated ones is against the terms.
 
 ## The query test
+
+For Misra Ji Decodes, the three queries are one in Hindi (Devanagari), one in romanised Hinglish and
+one in English, because Indian viewers search all three ways. The description's first two lines
+should carry the Devanagari query and work in the romanised and English spellings naturally lower
+down. Tags are where the alternative spellings go.
 
 Before handing anything over, write the three search queries this video should win, and check the
 title and first two description lines contain the words in those queries. If they do not, the

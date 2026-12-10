@@ -1,4 +1,32 @@
-# The YouTube agent skill
+# The YouTube agent skill - Misra Ji Decodes fork
+
+A customised fork of [Jakeschincariol/youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill)
+for Rahul's channels: **Misra Ji Decodes** (Hindi), **MisraGDecodes** (English) and his guest spots on
+**DoubleCheck**. All credit for the original pack goes to Jake Schincariol (MIT).
+
+## What this fork changes
+
+- **A twelfth skill, [`yt-channels`](skills/yt-channels/SKILL.md),** holds one voice profile per
+  channel, Hindi writing rules, the formats (narrated animated explainers, the planned 3D series,
+  OBS tutorials, guest talking points) and the idea sources (the YouTube Idea Journal sheet and the
+  fraud research report). Every other skill loads it first and settles which channel the work is for.
+- **The Python tools read Devanagari.** The originals only tokenised `a-z`, so Hindi titles, hooks
+  and transcripts were invisible to them. `title.py` now measures visible length and knows Hindi hype
+  words; `hookscore.py` has (uncalibrated) Hindi word lists; `deadair.py` catches Hindi filler and
+  retakes; `chapters.py` finds topic shifts in Hindi. English output is unchanged.
+- **Channel-aware skills:** Hindi/Hinglish/English search queries, comment replies in the
+  commenter's script, multi-week planning for animated episodes, the news-angle-on-DoubleCheck /
+  explainer-on-Misra-Ji-Decodes split, and free-first inputs (YouTube Studio exports, not paid
+  vidIQ credits).
+
+**Fill in the `TO FILL` sections** in [`skills/yt-channels/channels/`](skills/yt-channels/channels/)
+- above all "How I actually talk" - by sending Claude three of your videos.
+
+---
+
+*The original README follows.*
+
+## The original pack
 
 Eleven Claude skills that run a YouTube channel. Free, MIT, no signup, no API key, nothing to
 connect.

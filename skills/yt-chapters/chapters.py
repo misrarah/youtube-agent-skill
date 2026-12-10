@@ -14,7 +14,9 @@ the pause was and how much the vocabulary changes across it. It is a first draft
 summariser.
 """
 import json, os, re, sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "yt-edit"))
+_here = os.path.dirname(os.path.abspath(__file__))
+# deadair.py sits next to this file when the skill is installed standalone, else in ../yt-edit
+sys.path.insert(0, os.path.join(_here, "..", "yt-edit")); sys.path.insert(0, _here)
 from deadair import load, parse_ts  # noqa: E402  (same parser, one implementation)
 
 STOP = set("the a an of for to in on and or is are was were be been with this that it as at by from "
@@ -22,8 +24,17 @@ STOP = set("the a an of for to in on and or is are was were be been with this th
            "when where why not no yes do does did just really very like about into over out up down "
            "can could will would should have has had get got make made go going went one two".split())
 
+STOP |= set("का की के को में से है हैं था थी थे और या पर ने भी तो यह ये वह वो एक इस उस कि जो "
+            "कैसे क्या क्यों आप हम मैं अब फिर बस मतलब यानी अच्छा हाँ नहीं हो रहा रही रहे कर करें "
+            "किया जाता जाती सकते सकता".split())
+TOKEN = re.compile(r"[a-z'\u0900-\u0963\u0966-\u097f]+")
+
 def keywords(text):
-    return {w for w in re.findall(r"[a-z']{4,}", text.lower()) if w not in STOP}
+    out = set()
+    for w in TOKEN.findall(text.lower()):
+        deva = bool(re.search(r"[\u0900-\u097f]", w))
+        if w not in STOP and len(w) >= (3 if deva else 4): out.add(w)
+    return out
 
 def mmss(t):
     t = int(t); h, m, s = t // 3600, (t % 3600) // 60, t % 60
